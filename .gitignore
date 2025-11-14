@@ -1,0 +1,6 @@
+!data/
+!data/breast_cancer_data.tsv
+
+# allow tracked data files
+!data/
+!data/breast_cancer_data.tsv
