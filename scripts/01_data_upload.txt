@@ -1,0 +1,30 @@
+#Data load
+#—————————————————————————————
+
+
+# Upload data to hpa_breas table  from hpa_protein_expression-tsv file 
+# Upload data to tcga_eypression table from tcga_rna_expression.tsv file
+#—————————————————————————————
+ .mode tabs
+.separator "\t"
+.import data/hpa_protein_expression.tsv hpa_breast
+.import data/tcga_rna_expression.tsv tcga_expression
+
+# Fill Genes table from hpa_breast & tcga_expression tables
+#—————————————————————————————
+INSERT INTO genes (gene_id, gene_name, gene_type)
+SELECT DISTINCT gene_id, gene_name, gene_type
+FROM tcga_expression;
+ 
+INSERT OR IGNORE INTO genes (gene_id, gene_name)
+SELECT DISTINCT gene_id, gene_name
+FROM hpa_breast;
+
+
+# Fill Samples table from tcga_expression tables
+#—————————————————————————————
+INSERT INTO samples (sample_id)
+SELECT DISTINCT sample_id
+FROM tcga_expression;
+
+

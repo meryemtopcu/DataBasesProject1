@@ -1,0 +1,10 @@
+# Data Cleaning Scripts
+
+This file is a placeholder for important bash commands used during data cleaning.
+You can document your bash pipelines, loop structures, sort/filter commands, etc., here.
+
+Examples to include later:
+- Sorting and filtering .tsv files
+- Removing metadata rows
+- Copying specific sample files
+- Looping over raw data

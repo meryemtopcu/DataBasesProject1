@@ -1,6 +1,13 @@
-!data/
-!data/breast_cancer_data.tsv
+data/tcga_novers_clean_raw
+# OS and editor files
+.DS_Store
+Thumbs.db
+
+# Logs and temp files
+*.log
+*.tmp
 
 # allow tracked data files
-!data/
+!data/clean_data
+!data/raw_data
 !data/breast_cancer_data.tsv

@@ -1,0 +1,42 @@
+
+#Preview hpa_breast table
+#—————————————————————————————
+Select * From hpa_breast LIMIT 3;
+#—————————————————————————————
+#Result on terminal
+ENSG00000000003|TSPAN6|breast cancer|1|7|2|2
+ENSG00000000005|TNMD|breast cancer|0|5|4|3
+ENSG00000000419|DPM1|breast cancer|0|12|0|0
+#—————————————————————————————
+
+
+#Preview tcga_expression Table
+#—————————————————————————————
+Select * From tcga_expression LIMIT 3;
+#—————————————————————————————
+#Result on terminal
+sample_id|gene_id|gene_name|unstranded|stranded_first|stranded_second|tpm_unstranded|fpkm_unstranded|fpkm_uq_unstranded
+06ce7b93-1264-4219-8a2f-d8f0d295e45f|ENSG00000000003|TSPAN6|8214|4148|4066|102.7236|30.4583|29.9654
+06ce7b93-1264-4219-8a2f-d8f0d295e45f|ENSG00000000005|TNMD|42|15|27|1.6142|0.4786|0.4709
+#—————————————————————————————
+
+#Preview samples table
+#—————————————————————————————
+SELECT * FROM samples LIMIT 3;
+#—————————————————————————————
+#Result on terminal
+sample_id
+06ce7b93-1264-4219-8a2f-d8f0d295e45f
+0a133c47-fae8-4e3b-8f4d-cbf357f5e2fc
+
+
+
+
+#Preview genes table
+#—————————————————————————————
+SELECT * FROM genes LIMIT 3;
+#—————————————————————————————
+
+
+
+

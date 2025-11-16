@@ -1,0 +1,40 @@
+
+#go to https://dbdiagram.io/home an use the code below to create the database_diagram for this project
+
+Table hpa_protein_expression {
+  gene_id varchar [primary key]
+  cancer_type varchar    // always 'breast cancer'
+  high integer
+  medium integer
+  low integer
+  not_detected integer
+}
+
+Table gene_reference {
+  gene_id varchar [primary key]     // ENSG...
+  gene_name varchar
+  gene_type varchar
+}
+
+Table tcga_samples {
+  sample_id varchar [primary key]
+}
+
+Table tcga_rna_expression {
+  gene_id varchar
+  sample_id varchar
+  unstranded integer
+  stranded_first integer
+  stranded_second integer
+  tpm_unstranded float
+  fpkm_unstranded float
+  fpkm_uq_unstranded float
+
+  indexes {
+    (sample_id, gene_id) [pk]   // composite primary key
+  }
+}
+
+Ref: gene_reference.gene_id < hpa_protein_expression.gene_id
+Ref: gene_reference.gene_id < tcga_rna_expression.gene_id
+Ref: tcga_samples.sample_id < tcga_rna_expression.sample_id

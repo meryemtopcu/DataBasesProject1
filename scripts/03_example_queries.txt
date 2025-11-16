@@ -1,0 +1,88 @@
+#QUERY A: JOIN HPA_BREAST + TCGA_EXPRESSION
+#—————————————————————————————
+SELECT
+t.sample_id,
+t.gene_id,
+t.gene_name,
+h.high,
+h.medium,
+h.low
+FROM tcga_expression AS t
+JOIN hpa_breast AS h
+ON t.gene_id = h.gene_id
+LIMIT 5;
+#—————————————————————————————
+
+
+#Result on terminal:
+
+sample_id                             gene_id          gene_name  high  medium  low
+------------------------------------  ---------------  ---------  ----  ------  ---
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  ENSG00000000003  TSPAN6     1     7       2  
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  ENSG00000000005  TNMD       0     5       4  
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  ENSG00000000419  DPM1       0     12      0  
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  ENSG00000000457  SCYL3      1     3       0  
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  ENSG00000000460  C1orf112   1     8       1  
+
+
+
+
+#QUERY B HIHG TPM NUMBER
+#—————————————————————————————
+
+SELECT 
+sample_id,
+COUNT(*) AS n_genes_tpm_gt_50
+FROM tcga_expression
+WHERE tpm_unstranded > 50
+GROUP BY sample_id
+ORDER BY n_genes_tpm_gt_50 DESC;
+#—————————————————————————————
+
+Result on terminal:
+sample_id                             n_genes_tpm_gt_50
+------------------------------------  -----------------
+0a133c47-fae8-4e3b-8f4d-cbf357f5e2fc  3468             
+27c65ed6-9e9d-4a9d-9b6f-76d2a12f7699  3367             
+8f4d89ea-3207-4fa7-9898-9b78cb971577  3289             
+5a61d29b-5ae6-41b6-8842-865463f72990  3195             
+2c1b1cbb-6e9f-4416-8faa-abb31d6b4e0e  3190             
+06ce7b93-1264-4219-8a2f-d8f0d295e45f  2942             
+6e209f42-3c0f-4f05-83d7-c982448ccb87  2809             
+4e01a01d-eded-4d02-b8aa-1920c6997726  2795             
+3d1bf8fc-c86b-436e-ab0c-3734af129b09  2715             
+3ccab1b1-39f2-4947-bbac-1c25750f0464  1530   
+
+
+
+
+#QUERY C
+#—————————————————————————————
+
+SELECT
+t.gene_id,
+t.gene_name,
+h.high,
+ROUND(AVG(t.tpm_unstranded), 3) AS avg_tpm
+FROM tcga_expression AS t
+JOIN hpa_breast AS h
+ON t.gene_id = h.gene_id
+WHERE h.high >=1
+GROUP BY t.gene_id, t.gene_name, h.high
+ORDER BY avg_tpm DESC
+Limit 10;
+#—————————————————————————————
+
+Results on terminal:
+gene_id          gene_name  high  avg_tpm  
+---------------  ---------  ----  ---------
+ENSG00000198712  MT-CO2     11    22725.821
+ENSG00000198804  MT-CO1     1     18438.319
+ENSG00000087086  FTL        1     6580.196 
+ENSG00000184009  ACTG1      1     4494.027 
+ENSG00000171345  KRT19      12    3567.376 
+ENSG00000231500  RPS18      2     3195.517 
+ENSG00000163191  S100A11    4     2821.456 
+ENSG00000111640  GAPDH      3     2533.666 
+ENSG00000096384  HSP90AB1   5     2508.01  
+ENSG00000197746  PSAP       12    2123.376 

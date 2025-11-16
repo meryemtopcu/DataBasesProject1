@@ -1,0 +1,65 @@
+#Set up  SQLite & enter SQLITE Shell on terminal
+#—————————————————————————————
+sqlite3 brca_tcga.sqlite
+SQLite version 3.51.0 2025-11-04 19:38:17
+#—————————————————————————————
+
+#Create project database tables
+#—————————————————————————————
+#Table1: hpa_breast
+#Breast cancer protein expression (filtered from Human Protein Atlas files)
+#—————————————————————————————
+CREATE TABLE hpa_breast (
+    gene_id       TEXT,
+    gene_name     TEXT,
+    cancer_type   TEXT,
+    high          INTEGER,
+    medium        INTEGER,
+    low           INTEGER,
+    not_detected  INTEGER
+);
+ 
+#—————————————————————————————
+#Table2: tcga
+#TCGA RNA-seq expression table (sample × gene matrix)
+#—————————————————————————————
+CREATE TABLE tcga_expression (
+    sample_id          TEXT,
+    gene_id            TEXT,
+    gene_name          TEXT,
+    unstranded         INTEGER,
+    stranded_first     INTEGER,
+    stranded_second    INTEGER,
+    tpm_unstranded     REAL,
+    fpkm_unstranded    REAL,
+    fpkm_uq_unstranded REAL
+);
+ 
+#—————————————————————————————
+#Table3: genes
+#Basic reference table for all genes
+#—————————————————————————————
+CREATE TABLE genes (
+    gene_id    TEXT PRIMARY KEY,
+    gene_name  TEXT,
+    gene_type  TEXT
+);
+ 
+#—————————————————————————————
+#Table4: samples
+#Contains unique TCGA sample IDs
+#—————————————————————————————
+CREATE TABLE samples (
+    sample_id  TEXT PRIMARY KEY
+);
+ 
+#—————————————————————————————
+#Check the tables
+#—————————————————————————————
+ .tables
+#—————————————————————————————
+
+#Result on terminal
+#genes            hpa_breast       samples          tcga_expression
+
+
